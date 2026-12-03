@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>瑞吉外卖 - 认证测试系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; height: 100vh; overflow: hidden; }
+
+        .login-container { display: flex; height: 100%; }
+
+        /* 左侧品牌区 */
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #ff9a44, #fc6076);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; position: relative;
+        }
+        .logo-area { position: absolute; top: 40px; left: 40px; display: flex; align-items: center; gap: 10px; }
+        .logo-icon { font-size: 24px; background: rgba(255,255,255,0.2); padding: 8px; border-radius: 8px; }
+        .logo-text h1 { font-size: 20px; font-weight: bold; margin-bottom: 2px; }
+        .logo-text p { font-size: 12px; opacity: 0.8; }
+
+        .brand-content { text-align: center; }
+        .brand-img { font-size: 100px; margin-bottom: 20px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1)); }
+        .brand-slogan { font-size: 28px; font-weight: bold; letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .brand-sub { font-size: 14px; margin-top: 10px; opacity: 0.8; }
+
+        /* 右侧表单区 */
+        .right-panel {
+            width: 500px; background: #fafbfc; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 40px; box-shadow: -5px 0 20px rgba(0,0,0,0.05); position: relative; overflow-y: auto;
+        }
+        .form-wrapper { width: 100%; max-width: 360px; }
+        .welcome-title { font-size: 28px; color: #333; margin-bottom: 30px; font-weight: bold; }
+
+        /* Tab 切换 */
+        .tabs { display: flex; margin-bottom: 30px; border-bottom: 2px solid #eee; }
+        .tab { flex: 1; text-align: center; padding: 10px 0; cursor: pointer; color: #666; font-weight: bold; transition: all 0.3s; }
+        .tab.active { color: #ff7a45; border-bottom: 2px solid #ff7a45; margin-bottom: -2px; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; color: #666; margin-bottom: 8px; }
+        .input-wrap {
+            display: flex; align-items: center; background: #f0f2f5; border-radius: 8px; padding: 0 15px; transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        .input-wrap:focus-within { border-color: #ff7a45; background: #fff; box-shadow: 0 0 0 2px rgba(255,122,69,0.2); }
+        .input-wrap span { font-size: 18px; color: #999; margin-right: 10px; }
+        .input-wrap input { flex: 1; border: none; background: transparent; padding: 14px 0; font-size: 15px; outline: none; color: #333; }
+
+        .btn-primary {
+            width: 100%; padding: 14px; background: linear-gradient(to right, #ff9a44, #ff7a45); color: white;
+            border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: opacity 0.3s;
+            margin-top: 10px; box-shadow: 0 4px 12px rgba(255,122,69,0.3);
+        }
+        .btn-primary:hover { opacity: 0.9; }
+        .btn-send {
+            background: #fff; color: #ff7a45; border: 1px solid #ff7a45; border-radius: 4px; padding: 6px 12px; cursor: pointer; font-size: 13px;
+        }
+        .btn-send:hover { background: #fff7f3; }
+
+        /* 提示消息 */
+        .msg { margin-top: 15px; padding: 10px; border-radius: 6px; font-size: 13px; display: none; word-break: break-all; line-height: 1.5; }
+        .msg-error { background: #fff1f0; color: #f5222d; border: 1px solid #ffa39e; }
+        .msg-success { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
+        .msg-info { background: #e6f7ff; color: #1890ff; border: 1px solid #91d5ff; }
+
+        /* 新增员工面板 */
+        #add-emp-panel { display: none; margin-top: 30px; padding-top: 20px; border-top: 1px dashed #ddd; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        #add-emp-panel h3 { font-size: 16px; color: #333; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <!-- 左侧 -->
+    <div class="left-panel">
+        <div class="logo-area">
+            <div class="logo-icon">🍜</div>
+            <div class="logo-text">
+                <h1>瑞吉外卖</h1>
+                <p>REGIE 综合管理</p>
+            </div>
+        </div>
+        <div class="brand-content">
+            <div class="brand-img">🍜</div>
+            <div class="brand-slogan">每一单，都热气腾腾</div>
+            <div class="brand-sub">登录认证与安全防护可视化测试</div>
+        </div>
+    </div>
+
+    <!-- 右侧 -->
+    <div class="right-panel">
+        <div class="form-wrapper">
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('admin')">管理端测试 (任务2&3)</div>
+                <div class="tab" onclick="switchTab('user')">用户端测试 (任务1)</div>
+            </div>
+
+            <!-- 管理端视图 -->
+            <div id="admin-view">
+                <h2 class="welcome-title">欢迎回来</h2>
+                <div class="form-group">
+                    <label>账号</label>
+                    <div class="input-wrap">
+                        <span>👤</span>
+                        <input type="text" id="adminUser" value="admin">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <div class="input-wrap">
+                        <span>🔒</span>
+                        <input type="password" id="adminPass" value="123456">
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="adminLogin()">登 录</button>
+                <div id="adminMsg" class="msg"></div>
+
+                <!-- 登录成功后展示 -->
+                <div id="add-emp-panel">
+                    <h3>新增员工（密码复杂度校验）</h3>
+                    <div class="form-group">
+                        <div class="input-wrap"><span>👤</span><input type="text" id="newUser" placeholder="测试账号(如 test001)"></div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-wrap"><span>🔑</span><input type="text" id="newPass" placeholder="弱密码123456 或 强密码Abc@12345"></div>
+                    </div>
+                    <button class="btn-primary" style="background:#28a745; box-shadow:0 4px 12px rgba(40,167,69,0.3);" onclick="addEmployee()">新增员工</button>
+                    <div id="addMsg" class="msg"></div>
+                </div>
+            </div>
+
+            <!-- 用户端视图 -->
+            <div id="user-view" style="display:none;">
+                <h2 class="welcome-title">手机号登录/注册</h2>
+                <div class="form-group">
+                    <label>手机号</label>
+                    <div class="input-wrap">
+                        <span>📱</span>
+                        <input type="text" id="userPhone" value="13800001111">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>验证码</label>
+                    <div class="input-wrap" style="padding-right: 10px;">
+                        <span>🔑</span>
+                        <input type="text" id="userCode" placeholder="请去后端黑窗口查看验证码">
+                        <button class="btn-send" onclick="sendCode()">获取验证码</button>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="userLogin()">登录 / 注册</button>
+                <div id="userMsg" class="msg"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentToken = "";
+
+    // Tab 切换逻辑
+    function switchTab(type) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        if(type === 'admin') {
+            document.querySelectorAll('.tab')[0].classList.add('active');
+            document.getElementById('admin-view').style.display = 'block';
+            document.getElementById('user-view').style.display = 'none';
+        } else {
+            document.querySelectorAll('.tab')[1].classList.add('active');
+            document.getElementById('admin-view').style.display = 'none';
+            document.getElementById('user-view').style.display = 'block';
+        }
+    }
+
+    // 统一提示消息展示
+    function showMsg(id, text, type = 'info') {
+        const el = document.getElementById(id);
+        el.innerText = text;
+        el.className = `msg msg-${type}`;
+        el.style.display = 'block';
+    }
+
+    // 1. 管理端登录
+    async function adminLogin() {
+        const username = document.getElementById('adminUser').value;
+        const password = document.getElementById('adminPass').value;
+        showMsg('adminMsg', '正在验证...', 'info');
+
+        try {
+            const res = await fetch('/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+
+            if (data.code === 1) {
+                currentToken = data.data.token;
+                showMsg('adminMsg', '✅ 登录成功！已获取 Token。', 'success');
+                document.getElementById('add-emp-panel').style.display = 'block';
+            } else {
+                showMsg('adminMsg', '❌ ' + data.msg, 'error');
+                document.getElementById('add-emp-panel').style.display = 'none';
+            }
+        } catch (e) { showMsg('adminMsg', '网络错误', 'error'); }
+    }
+
+    // 2. 新增员工 (任务3)
+    async function addEmployee() {
+        const username = document.getElementById('newUser').value;
+        const password = document.getElementById('newPass').value;
+        if(!username || !password) return showMsg('addMsg', '请填写账号和密码', 'error');
+        showMsg('addMsg', '正在提交...', 'info');
+
+        try {
+            const res = await fetch('/admin/employee', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'token': currentToken
+                },
+                body: JSON.stringify({ username, password, name: '前端可视化测试员' })
+            });
+            const data = await res.json();
+
+            if (data.code === 1) {
+                showMsg('addMsg', '✅ ' + data.msg, 'success');
+            } else {
+                showMsg('addMsg', '❌ ' + data.msg, 'error');
+            }
+        } catch (e) { showMsg('addMsg', '网络错误', 'error'); }
+    }
+
+    // 3. 用户端发验证码 (任务1)
+    async function sendCode() {
+        const phone = document.getElementById('userPhone').value;
+        showMsg('userMsg', '正在发送...', 'info');
+
+        try {
+            const res = await fetch(`/user/sendCode?phone=${phone}`, { method: 'POST' });
+            const data = await res.json();
+
+            if (data.code === 1) {
+                showMsg('userMsg', '✅ ' + data.data.code + '！请立刻去后端黑窗口查看打印出的 6 位随机数。', 'success');
+            } else {
+                showMsg('userMsg', '❌ ' + data.msg, 'error');
+            }
+        } catch (e) { showMsg('userMsg', '网络错误', 'error'); }
+    }
+
+    // 4. 用户端登录
+    async function userLogin() {
+        const phone = document.getElementById('userPhone').value;
+        const code = document.getElementById('userCode').value;
+        if(!code) return showMsg('userMsg', '请输入验证码', 'error');
+        showMsg('userMsg', '正在登录...', 'info');
+
+        try {
+            const res = await fetch('/user/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone, code })
+            });
+            const data = await res.json();
+
+            if (data.code === 1) {
+                const msg = data.data.isNewUser ? '登录成功，已自动注册！' : '登录成功，欢迎回来！';
+                showMsg('userMsg', '✅ ' + msg + '\n(已获取 Token)', 'success');
+            } else {
+                showMsg('userMsg', '❌ ' + data.msg, 'error');
+            }
+        } catch (e) { showMsg('userMsg', '网络错误', 'error'); }
+    }
+</script>
+</body>
+</html>
