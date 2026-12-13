@@ -26,7 +26,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BusinessException.class)
     public Result<Void> handleBusiness(BusinessException e) {
         log.warn("业务异常: {}", e.getMessage());
-        return Result.error(e.getMessage());
+        return Result.error(404, e.getMessage());
     }
 
     /** 参数校验失败：取出第一条校验消息，比如「手机号格式不正确」 */
@@ -38,20 +38,20 @@ public class GlobalExceptionHandler {
         } else if (e instanceof BindException ex && ex.getFieldError() != null) {
             msg = ex.getFieldError().getDefaultMessage();
         }
-        return Result.error(msg);
+        return Result.error(404, msg);
     }
 
     /** 唯一索引冲突：并发注册同一手机号时，第二条 insert 会走到这里 */
     @ExceptionHandler(DuplicateKeyException.class)
     public Result<Void> handleDuplicate(DuplicateKeyException e) {
         log.warn("唯一约束冲突: {}", e.getMessage());
-        return Result.error("该手机号已注册，请直接登录");
+        return Result.error(404, "该手机号已注册，请直接登录");
     }
 
     /** 兜底：任何没预料到的异常 */
     @ExceptionHandler(Exception.class)
     public Result<Void> handleOther(Exception e) {
         log.error("系统异常", e);
-        return Result.error("服务器开小差了：" + e.getMessage());
+        return Result.error(500, "服务器开小差了：" + e.getMessage());
     }
 }

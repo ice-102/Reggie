@@ -4,6 +4,8 @@ import com.shiguang.takeout.common.Result;
 import com.shiguang.takeout.entity.Employee;
 import com.shiguang.takeout.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -43,4 +45,15 @@ public class EmployeeController {
         employeeService.save(employee);
         return Result.success("账号创建成功", null);
     }
+
+    // 新增：根据 id 查询员工信息
+    @GetMapping("/employee/{id}")
+    public Result<Employee> getById(@PathVariable Long id) {
+        Employee emp = employeeService.getById(id);
+        if (emp == null) {
+            return Result.error(404, "未找到该员工");
+        }
+        return Result.success(emp);
+    }
+
 }

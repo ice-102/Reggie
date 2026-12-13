@@ -180,3 +180,8 @@ token: {{userToken}}
 # 期望：code=401
 GET {{host}}/user/info
 token: {{adminToken}}
+
+
+### 18.根据ID查询当员工信息
+GET {{host}}/admin/employee/2
+token: {{adminToken}}

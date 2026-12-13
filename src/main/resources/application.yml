@@ -2,13 +2,19 @@ server:
   # 故意用 8090，避免和主项目（8088）或其他程序冲突
   port: 8090
 
+
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
 spring:
   application:
     name: auth-demo
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     # 独立数据库 takeout_auth，只放 employee 和 user 两张表
-    url: jdbc:mysql://localhost:3306/takeout_auth?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://localhost:3306/takeout_auth?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root
     password: "123456"
     hikari:

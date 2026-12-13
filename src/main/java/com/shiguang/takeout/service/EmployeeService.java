@@ -38,7 +38,6 @@ public class EmployeeService {
     // 8-12位，必须包含大小写字母、数字、特殊字符(如 @ $ ! % * ? &)
     private static final String PASSWORD_REGEX = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,12}$";
 
-
     private final EmployeeMapper employeeMapper;
     private final BCryptPasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
@@ -95,6 +94,7 @@ public class EmployeeService {
         }
         return e;
     }
+
 
     /**
      * 新增账号（管理端的「注册」）
