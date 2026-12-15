@@ -49,4 +49,17 @@
         where username = #{username}
         <if test="excludeId != null">and id != #{excludeId}</if>
     </select>
+
+    <select id="list" resultType="com.shiguang.takeout.entity.Employee">
+        select id, username, name, phone, status, create_time, update_time
+        from employee
+        <where>
+            <if test="name != null and name!= ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+    </select>
 </mapper>

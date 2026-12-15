@@ -12,6 +12,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -161,4 +162,18 @@ public class EmployeeService {
             FAIL_COUNT.remove(username); // 清空计数
         }
     }
+
+    /**
+     * 条件查询员工列表，name、status 可选，覆盖四种组合
+     */
+    public List<Employee> list(String name, Integer status) {
+        List<Employee> list = employeeMapper.list(name, status);
+        // 统一把密码置空脱敏
+        for (Employee emp : list) {
+            emp.setPassword(null);
+        }
+        return list;
+    }
+
+
 }

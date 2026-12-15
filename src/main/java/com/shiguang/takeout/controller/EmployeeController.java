@@ -4,12 +4,9 @@ import com.shiguang.takeout.common.Result;
 import com.shiguang.takeout.entity.Employee;
 import com.shiguang.takeout.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * 管理端账号创建接口
@@ -55,5 +52,16 @@ public class EmployeeController {
         }
         return Result.success(emp);
     }
+
+    @GetMapping("/employees")
+    public Result<List<Employee>> list (
+            @RequestParam(value = "name",required = false) String name,
+            @RequestParam(value = "status",required =  false) Integer status)
+    {
+        List<Employee> list =employeeService.list(name,status);
+        return Result.success(list);
+    }
+
+
 
 }

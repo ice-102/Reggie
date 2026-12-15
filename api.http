@@ -185,3 +185,22 @@ token: {{adminToken}}
 ### 18.根据ID查询当员工信息
 GET {{host}}/admin/employee/2
 token: {{adminToken}}
+
+
+### 19. 员工列表查询（可选条件 name、status，四种组合）
+# ① name、status 都传
+GET {{host}}/admin/employees?name=管理&status=1
+token: {{adminToken}}
+
+# ② 只传 name
+GET {{host}}/admin/employees?name=管理
+token: {{adminToken}}
+
+# ③ 只传 status
+GET {{host}}/admin/employees?status=1
+token: {{adminToken}}
+
+# ④ 两个参数都不传，查询全部
+GET {{host}}/admin/employees
+token: {{adminToken}}
+
